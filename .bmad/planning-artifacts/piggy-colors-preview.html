@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Piggy — Color Preview</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Poppins', sans-serif;
+        background: #fafaf9;
+        padding: 24px;
+      }
+      h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1c1917;
+        margin-bottom: 24px;
+      }
+      h2 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1c1917;
+        margin: 24px 0 16px;
+      }
+
+      .palette {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 16px;
+        margin-bottom: 32px;
+      }
+      .color-card {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .color-swatch {
+        height: 80px;
+      }
+      .color-info {
+        background: white;
+        padding: 12px;
+      }
+      .color-name {
+        font-weight: 600;
+        font-size: 14px;
+        color: #1c1917;
+      }
+      .color-hex {
+        font-size: 12px;
+        color: #78716c;
+        font-family: monospace;
+      }
+
+      .comparison {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+      .version {
+        background: white;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .version h3 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #78716c;
+      }
+
+      .ui-preview {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .card {
+        background: white;
+        border: 1px solid #e7e5e4;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      .card-title {
+        font-weight: 600;
+        font-size: 16px;
+        margin-bottom: 8px;
+      }
+      .member {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid #e7e5e4;
+      }
+      .member:last-child {
+        border-bottom: none;
+      }
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+      }
+      .member-info {
+        flex: 1;
+      }
+      .member-name {
+        font-weight: 500;
+        font-size: 14px;
+      }
+      .member-status {
+        font-size: 12px;
+      }
+      .badge {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      .btn {
+        padding: 12px 24px;
+        border-radius: 12px;
+        border: none;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+      }
+      .btn-secondary {
+        background: var(--secondary);
+        color: white;
+      }
+
+      .v1 {
+        --primary: #22c55e;
+        --secondary: #f97316;
+        --warning: #eab308;
+      }
+      .v2 {
+        --primary: #16a34a;
+        --secondary: #ea580c;
+        --warning: #f59e0b;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🐷 Piggy — Palette de couleurs</h1>
+
+    <h2>Comparaison des versions</h2>
+    <div class="comparison">
+      <div class="version v1">
+        <h3>Version originale</h3>
+        <div class="palette">
+          <div class="color-card">
+            <div class="color-swatch" style="background: #22c55e"></div>
+            <div class="color-info">
+              <div class="color-name">Primary</div>
+              <div class="color-hex">#22C55E</div>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-swatch" style="background: #f97316"></div>
+            <div class="color-info">
+              <div class="color-name">Secondary</div>
+              <div class="color-hex">#F97316</div>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-swatch" style="background: #eab308"></div>
+            <div class="color-info">
+              <div class="color-name">Warning</div>
+              <div class="color-hex">#EAB308</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="version v2">
+        <h3>Version Party Mode (recommandée)</h3>
+        <div class="palette">
+          <div class="color-card">
+            <div class="color-swatch" style="background: #16a34a"></div>
+            <div class="color-info">
+              <div class="color-name">Primary</div>
+              <div class="color-hex">#16A34A</div>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-swatch" style="background: #ea580c"></div>
+            <div class="color-info">
+              <div class="color-name">Secondary</div>
+              <div class="color-hex">#EA580C</div>
+            </div>
+          </div>
+          <div class="color-card">
+            <div class="color-swatch" style="background: #f59e0b"></div>
+            <div class="color-info">
+              <div class="color-name">Warning</div>
+              <div class="color-hex">#F59E0B</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Palette complète (Version Party Mode)</h2>
+    <div class="palette">
+      <div class="color-card">
+        <div class="color-swatch" style="background: #16a34a"></div>
+        <div class="color-info">
+          <div class="color-name">Primary</div>
+          <div class="color-hex">#16A34A</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #ea580c"></div>
+        <div class="color-info">
+          <div class="color-name">Secondary</div>
+          <div class="color-hex">#EA580C</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #fafaf9"></div>
+        <div class="color-info">
+          <div class="color-name">Background</div>
+          <div class="color-hex">#FAFAF9</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div
+          class="color-swatch"
+          style="background: #ffffff; border: 1px solid #e7e5e4"
+        ></div>
+        <div class="color-info">
+          <div class="color-name">Surface</div>
+          <div class="color-hex">#FFFFFF</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #1c1917"></div>
+        <div class="color-info">
+          <div class="color-name">Text</div>
+          <div class="color-hex">#1C1917</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #78716c"></div>
+        <div class="color-info">
+          <div class="color-name">Text Muted</div>
+          <div class="color-hex">#78716C</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #f59e0b"></div>
+        <div class="color-info">
+          <div class="color-name">Warning</div>
+          <div class="color-hex">#F59E0B</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background: #dc2626"></div>
+        <div class="color-info">
+          <div class="color-name">Error</div>
+          <div class="color-hex">#DC2626</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Preview UI — Cercle Tontine</h2>
+    <div class="ui-preview v2">
+      <div class="card">
+        <div class="card-title" style="color: #1c1917">
+          Tontine Marché — Décembre
+        </div>
+        <div style="font-size: 12px; color: #78716c; margin-bottom: 16px">
+          12 membres • 25 000 FCFA/mois
+        </div>
+
+        <div class="member">
+          <div class="avatar" style="background: #16a34a">A</div>
+          <div class="member-info">
+            <div class="member-name" style="color: #1c1917">Adjoua</div>
+            <div class="member-status" style="color: #78716c">Gestionnaire</div>
+          </div>
+          <span class="badge" style="background: #dcfce7; color: #16a34a"
+            >À jour</span
+          >
+        </div>
+
+        <div class="member">
+          <div class="avatar" style="background: #ea580c">F</div>
+          <div class="member-info">
+            <div class="member-name" style="color: #1c1917">Fatou</div>
+            <div class="member-status" style="color: #78716c">
+              25 000 FCFA • 12 déc
+            </div>
+          </div>
+          <span class="badge" style="background: #dcfce7; color: #16a34a"
+            >À jour</span
+          >
+        </div>
+
+        <div class="member">
+          <div class="avatar" style="background: #78716c">K</div>
+          <div class="member-info">
+            <div class="member-name" style="color: #1c1917">Kouamé</div>
+            <div class="member-status" style="color: #f59e0b">
+              Rappel envoyé
+            </div>
+          </div>
+          <span class="badge" style="background: #fef3c7; color: #d97706"
+            >En attente</span
+          >
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 12px">
+        <button class="btn btn-primary" style="background: #16a34a; flex: 1">
+          + Nouvelle contribution
+        </button>
+        <button class="btn btn-secondary" style="background: #ea580c">
+          Inviter
+        </button>
+      </div>
+    </div>
+  </body>
+</html>

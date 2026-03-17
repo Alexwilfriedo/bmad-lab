@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Piggy — Design Directions</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #16a34a;
+        --secondary: #ea580c;
+        --bg: #fafaf9;
+        --surface: #ffffff;
+        --text: #1c1917;
+        --muted: #78716c;
+        --border: #e7e5e4;
+        --warning: #f59e0b;
+        --success: #16a34a;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Poppins', sans-serif;
+        background: #1c1917;
+        color: white;
+      }
+
+      .header {
+        padding: 24px;
+        text-align: center;
+        border-bottom: 1px solid #333;
+      }
+      .header h1 {
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .header p {
+        color: #78716c;
+        font-size: 14px;
+        margin-top: 8px;
+      }
+
+      .tabs {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px;
+        flex-wrap: wrap;
+      }
+      .tab {
+        padding: 8px 16px;
+        border-radius: 8px;
+        background: #333;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 13px;
+      }
+      .tab.active {
+        background: var(--primary);
+      }
+
+      .directions {
+        display: none;
+        padding: 24px;
+      }
+      .directions.active {
+        display: block;
+      }
+
+      .phone-frame {
+        width: 375px;
+        height: 700px;
+        background: var(--bg);
+        border-radius: 40px;
+        margin: 0 auto;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+      .phone-notch {
+        width: 150px;
+        height: 30px;
+        background: #1c1917;
+        border-radius: 0 0 20px 20px;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .phone-content {
+        padding: 50px 16px 16px;
+        height: 100%;
+        overflow-y: auto;
+      }
+
+      .status-bar {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 16px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .direction-title {
+        text-align: center;
+        margin-bottom: 16px;
+      }
+      .direction-title h3 {
+        font-size: 18px;
+        color: white;
+      }
+      .direction-title p {
+        font-size: 13px;
+        color: #78716c;
+      }
+
+      /* Direction 1: Clean & Minimal */
+      .d1 .header-app {
+        padding: 16px 0;
+      }
+      .d1 .header-app h2 {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .d1 .circle-card {
+        background: var(--surface);
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+      .d1 .circle-title {
+        font-weight: 600;
+        font-size: 16px;
+        color: var(--text);
+      }
+      .d1 .circle-meta {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .d1 .circle-amount {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary);
+        margin: 12px 0;
+      }
+      .d1 .progress-bar {
+        height: 6px;
+        background: #e7e5e4;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .d1 .progress-fill {
+        height: 100%;
+        background: var(--primary);
+        border-radius: 3px;
+      }
+      .d1 .members-row {
+        display: flex;
+        margin-top: 12px;
+      }
+      .d1 .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 2px solid white;
+        margin-left: -8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .d1 .avatar:first-child {
+        margin-left: 0;
+      }
+      .d1 .fab {
+        position: absolute;
+        bottom: 24px;
+        right: 24px;
+        width: 56px;
+        height: 56px;
+        background: var(--primary);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 28px;
+        box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4);
+      }
+      .d1 .bottom-nav {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: white;
+        display: flex;
+        justify-content: space-around;
+        padding: 12px 0 24px;
+        border-top: 1px solid var(--border);
+      }
+      .d1 .nav-item {
+        text-align: center;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .d1 .nav-item.active {
+        color: var(--primary);
+      }
+      .d1 .nav-icon {
+        font-size: 20px;
+        margin-bottom: 4px;
+      }
+
+      /* Direction 2: Bold & Colorful */
+      .d2 .header-app {
+        background: linear-gradient(135deg, var(--primary), #22c55e);
+        padding: 20px 16px;
+        border-radius: 0 0 24px 24px;
+        margin: -50px -16px 16px;
+        padding-top: 60px;
+      }
+      .d2 .header-app h2 {
+        color: white;
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .d2 .header-app p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 13px;
+      }
+      .d2 .stats-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .d2 .stat-card {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        padding: 12px;
+        text-align: center;
+      }
+      .d2 .stat-value {
+        font-size: 20px;
+        font-weight: 700;
+        color: white;
+      }
+      .d2 .stat-label {
+        font-size: 10px;
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .d2 .circle-card {
+        background: var(--surface);
+        border-radius: 20px;
+        padding: 16px;
+        margin-bottom: 12px;
+        border-left: 4px solid var(--primary);
+      }
+      .d2 .fab {
+        position: absolute;
+        bottom: 80px;
+        right: 24px;
+        width: 60px;
+        height: 60px;
+        background: var(--secondary);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 32px;
+        box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4);
+      }
+
+      /* Direction 3: Cards Focus */
+      .d3 .header-app {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+      }
+      .d3 .header-app h2 {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .d3 .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+      }
+      .d3 .summary-card {
+        background: var(--text);
+        border-radius: 20px;
+        padding: 20px;
+        margin-bottom: 16px;
+        color: white;
+      }
+      .d3 .summary-label {
+        font-size: 12px;
+        opacity: 0.7;
+      }
+      .d3 .summary-value {
+        font-size: 28px;
+        font-weight: 700;
+        margin-top: 4px;
+      }
+      .d3 .summary-sub {
+        font-size: 12px;
+        color: var(--primary);
+        margin-top: 8px;
+      }
+      .d3 .section-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--muted);
+        margin: 16px 0 12px;
+      }
+      .d3 .circle-card {
+        background: var(--surface);
+        border-radius: 16px;
+        padding: 14px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+      .d3 .circle-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+      }
+      .d3 .circle-info {
+        flex: 1;
+      }
+      .d3 .circle-name {
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--text);
+      }
+      .d3 .circle-detail {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .d3 .circle-status {
+        font-size: 11px;
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-weight: 500;
+      }
+
+      /* Direction 4: List-based */
+      .d4 .header-app {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 16px;
+      }
+      .d4 .header-app h2 {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text);
+        text-align: center;
+      }
+      .d4 .quick-actions {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .d4 .quick-btn {
+        flex: 1;
+        padding: 12px;
+        border-radius: 12px;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .d4 .quick-btn.primary {
+        background: var(--primary);
+        color: white;
+      }
+      .d4 .quick-btn.secondary {
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .d4 .list-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+        background: var(--surface);
+        border-radius: 12px;
+        margin-bottom: 8px;
+      }
+      .d4 .list-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+      .d4 .list-content {
+        flex: 1;
+      }
+      .d4 .list-title {
+        font-weight: 500;
+        font-size: 14px;
+        color: var(--text);
+      }
+      .d4 .list-sub {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .d4 .list-badge {
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      /* Direction 5: Dashboard Focus */
+      .d5 .header-app {
+        padding: 16px 0;
+      }
+      .d5 .greeting {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .d5 .greeting strong {
+        font-size: 20px;
+        color: var(--text);
+        display: block;
+        margin-top: 4px;
+      }
+      .d5 .overview-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 16px 0;
+      }
+      .d5 .overview-card {
+        background: var(--surface);
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .d5 .overview-card.highlight {
+        background: var(--primary);
+        color: white;
+      }
+      .d5 .overview-value {
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .d5 .overview-label {
+        font-size: 11px;
+        margin-top: 4px;
+        opacity: 0.8;
+      }
+      .d5 .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 20px 0 12px;
+      }
+      .d5 .section-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .d5 .see-all {
+        font-size: 12px;
+        color: var(--primary);
+      }
+      .d5 .upcoming {
+        background: var(--surface);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .d5 .upcoming-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .d5 .upcoming-item:last-child {
+        border-bottom: none;
+      }
+      .d5 .upcoming-date {
+        width: 44px;
+        height: 44px;
+        background: #fef3c7;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .d5 .upcoming-day {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--warning);
+      }
+      .d5 .upcoming-month {
+        font-size: 10px;
+        color: var(--warning);
+      }
+
+      /* Direction 6: Gesture-first */
+      .d6 .header-app {
+        text-align: center;
+        padding: 20px 0;
+      }
+      .d6 .header-app h2 {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .d6 .swipe-hint {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .d6 .main-card {
+        background: var(--surface);
+        border-radius: 24px;
+        padding: 24px;
+        margin-bottom: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        position: relative;
+      }
+      .d6 .main-card::after {
+        content: '← Swipe →';
+        position: absolute;
+        bottom: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .d6 .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        margin-bottom: 16px;
+      }
+      .d6 .card-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .d6 .card-badge {
+        background: #dcfce7;
+        color: var(--primary);
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 11px;
+        font-weight: 500;
+      }
+      .d6 .card-amount {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--text);
+        text-align: center;
+        margin: 20px 0;
+      }
+      .d6 .card-amount span {
+        font-size: 16px;
+        color: var(--muted);
+      }
+      .d6 .card-progress {
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+        margin-bottom: 16px;
+      }
+      .d6 .progress-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--border);
+      }
+      .d6 .progress-dot.filled {
+        background: var(--primary);
+      }
+      .d6 .card-action {
+        background: var(--primary);
+        color: white;
+        border: none;
+        width: 100%;
+        padding: 14px;
+        border-radius: 14px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .d6 .dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 16px;
+      }
+      .d6 .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--border);
+      }
+      .d6 .dot.active {
+        background: var(--primary);
+        width: 24px;
+      }
+
+      .compare-container {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 24px;
+      }
+      .compare-container .phone-frame {
+        width: 320px;
+        height: 600px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>🐷 Piggy — Design Directions</h1>
+      <p>6 directions visuelles à explorer</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showDirection('d1')">
+        1. Clean Minimal
+      </button>
+      <button class="tab" onclick="showDirection('d2')">
+        2. Bold Colorful
+      </button>
+      <button class="tab" onclick="showDirection('d3')">3. Cards Focus</button>
+      <button class="tab" onclick="showDirection('d4')">4. List Based</button>
+      <button class="tab" onclick="showDirection('d5')">5. Dashboard</button>
+      <button class="tab" onclick="showDirection('d6')">
+        6. Gesture First
+      </button>
+      <button class="tab" onclick="showDirection('compare')">
+        ⚖️ Comparer
+      </button>
+    </div>
+
+    <!-- Direction 1: Clean & Minimal -->
+    <div class="directions active" id="d1">
+      <div class="direction-title">
+        <h3>Direction 1: Clean & Minimal</h3>
+        <p>Interface épurée, focus sur les données essentielles</p>
+      </div>
+      <div class="phone-frame d1">
+        <div class="phone-notch"></div>
+        <div class="phone-content">
+          <div class="header-app">
+            <h2>Mes Cercles</h2>
+          </div>
+          <div class="circle-card">
+            <div class="circle-title">Tontine Marché</div>
+            <div class="circle-meta">12 membres • Mensuel</div>
+            <div class="circle-amount">150 000 FCFA</div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 75%"></div>
+            </div>
+            <div class="members-row">
+              <div class="avatar" style="background: var(--primary)">A</div>
+              <div class="avatar" style="background: var(--secondary)">F</div>
+              <div class="avatar" style="background: #78716c">K</div>
+              <div class="avatar" style="background: #1c1917">+9</div>
+            </div>
+          </div>
+          <div class="circle-card">
+            <div class="circle-title">Famille Kouassi</div>
+            <div class="circle-meta">8 membres • Hebdo</div>
+            <div class="circle-amount">45 000 FCFA</div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 50%"></div>
+            </div>
+            <div class="members-row">
+              <div class="avatar" style="background: var(--warning)">R</div>
+              <div class="avatar" style="background: var(--primary)">M</div>
+              <div class="avatar" style="background: #78716c">+6</div>
+            </div>
+          </div>
+        </div>
+        <div class="fab">+</div>
+        <div class="bottom-nav">
+          <div class="nav-item active">
+            <div class="nav-icon">🏠</div>
+            Accueil
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon">⭕</div>
+            Cercles
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon">🔔</div>
+            Notifs
+          </div>
+          <div class="nav-item">
+            <div class="nav-icon">👤</div>
+            Profil
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Direction 2: Bold & Colorful -->
+    <div class="directions" id="d2">
+      <div class="direction-title">
+        <h3>Direction 2: Bold & Colorful</h3>
+        <p>Couleurs vives, header gradient, personnalité forte</p>
+      </div>
+      <div class="phone-frame d2">
+        <div class="phone-notch"></div>
+        <div class="phone-content">
+          <div class="header-app">
+            <h2>Bonjour Adjoua! 👋</h2>
+            <p>Tu gères 3 cercles actifs</p>
+            <div class="stats-row">
+              <div class="stat-card">
+                <div class="stat-value">195K</div>
+                <div class="stat-label">Total FCFA</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">24</div>
+                <div class="stat-label">Membres</div>
+              </div>
+            </div>
+          </div>
+          <div class="circle-card">
+            <div class="circle-title" style="color: var(--text)">
+              Tontine Marché
+            </div>
+            <div class="circle-meta" style="color: var(--muted)">
+              9/12 contributions ce mois
+            </div>
+          </div>
+          <div class="circle-card">
+            <div class="circle-title" style="color: var(--text)">
+              Famille Kouassi
+            </div>
+            <div class="circle-meta" style="color: var(--muted)">
+              Prochaine: 15 déc
+            </div>
+          </div>
+        </div>
+        <div class="fab">+</div>
+      </div>
+    </div>
+
+    <!-- Direction 3: Cards Focus -->
+    <div class="directions" id="d3">
+      <div class="direction-title">
+        <h3>Direction 3: Cards Focus</h3>
+        <p>Cartes distinctes, résumé en noir, hiérarchie claire</p>
+      </div>
+      <div class="phone-frame d3">
+        <div class="phone-notch"></div>
+        <div class="phone-content">
+          <div class="header-app">
+            <h2>Piggy</h2>
+            <div class="user-avatar">A</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Total ce mois</div>
+            <div class="summary-value">195 000 FCFA</div>
+            <div class="summary-sub">↑ 12% vs mois dernier</div>
+          </div>
+          <div class="section-title">MES CERCLES</div>
+          <div class="circle-card">
+            <div class="circle-icon" style="background: #dcfce7">🏪</div>
+            <div class="circle-info">
+              <div class="circle-name">Tontine Marché</div>
+              <div class="circle-detail">12 membres</div>
+            </div>
+            <div
+              class="circle-status"
+              style="background: #dcfce7; color: var(--primary)"
+            >
+              À jour
+            </div>
+          </div>
+          <div class="circle-card">
+            <div class="circle-icon" style="background: #fef3c7">👨‍👩‍👧‍👦</div>
+            <div class="circle-info">
+              <div class="circle-name">Famille Kouassi</div>
+              <div class="circle-detail">8 membres</div>
+            </div>
+            <div
+              class="circle-status"
+              style="background: #fef3c7; color: var(--warning)"
+            >
+              2 jours
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Direction 4: List-based -->
+    <div class="directions" id="d4">
+      <div class="direction-title">
+        <h3>Direction 4: List-based</h3>
+        <p>Liste simple, actions rapides, efficacité maximale</p>
+      </div>
+      <div class="phone-frame d4">
+        <div class="phone-notch"></div>
+        <div class="phone-content">
+          <div class="header-app">
+            <h2>Piggy</h2>
+          </div>
+          <div class="quick-actions">
+            <div class="quick-btn primary">+ Contribution</div>
+            <div class="quick-btn secondary">Inviter</div>
+          </div>
+          <div class="list-item">
+            <div class="list-icon" style="background: #dcfce7">🏪</div>
+            <div class="list-content">
+              <div class="list-title">Tontine Marché</div>
+              <div class="list-sub">150 000 FCFA • 12 membres</div>
+            </div>
+            <div class="list-badge" style="color: var(--primary)">9/12 ✓</div>
+          </div>
+          <div class="list-item">
+            <div class="list-icon" style="background: #fef3c7">👨‍👩‍👧‍👦</div>
+            <div class="list-content">
+              <div class="list-title">Famille Kouassi</div>
+              <div class="list-sub">45 000 FCFA • 8 membres</div>
+            </div>
+            <div class="list-badge" style="color: var(--warning)">4/8</div>
+          </div>
+          <div class="list-item">
+            <div class="list-icon" style="background: #dbeafe">🎓</div>
+            <div class="list-content">
+              <div class="list-title">Épargne Études</div>
+              <div class="list-sub">25 000 FCFA • 5 membres</div>
+            </div>
+            <div class="list-badge" style="color: var(--primary)">5/5 ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Direction 5: Dashboard -->
+    <div class="directions" id="d5">
+      <div class="direction-title">
+        <h3>Direction 5: Dashboard Focus</h3>
+        <p>Vue d'ensemble, statistiques, prochaines échéances</p>
+      </div>
+      <div class="phone-frame d5">
+        <div class="phone-notch"></div>
+        <div class="phone-content">
+          <div class="header-app">
+            <div class="greeting">Bonjour,<strong>Adjoua</strong></div>
+          </div>
+          <div class="overview-cards">
+            <div class="overview-card highlight">
+              <div class="overview-value">195K</div>
+              <div class="overview-label">Total engagé</div>
+            </div>
+            <div class="overview-card">
+              <div class="overview-value" style="color: var(--text)">3</div>
+              <div class="overview-label" style="color: var(--muted)">
+                Cercles actifs
+              </div>
+            </div>
+            <div class="overview-card">
+              <div class="overview-value" style="color: var(--warning)">2</div>
+              <div class="overview-label" style="color: var(--muted)">
+                En attente
+              </div>
+            </div>
+            <div class="overview-card">
+              <div class="overview-value" style="color: var(--primary)">18</div>
+              <div class="overview-label" style="color: var(--muted)">
+                Contributions
+              </div>
+            </div>
+          </div>
+          <div class="section-header">
+            <div class="section-title">Prochaines échéances</div>
+            <div class="see-all">Voir tout</div>
+          </div>
+          <div class="upcoming">
+            <div class="upcoming-item">
+              <div class="upcoming-date">
+                <div class="upcoming-day">15</div>
+                <div class="upcoming-month">DÉC</div>
+              </div>
+              <div class="list-content">
+                <div class="list-title" style="color: var(--text)">
+                  Tontine Marché
+                </div>
+                <div class="list-sub">25 000 FCFA</div>
+              </div>
+            </div>
+            <div class="upcoming-item">
+              <div class="upcoming-date">
+                <div class="upcoming-day">18</div>
+                <div class="upcoming-month">DÉC</div>
+              </div>
+              <div class="list-content">
+                <div class="list-title" style="color: var(--text)">
+                  Famille Kouassi
+                </div>
+                <div class="list-sub">10 000 FCFA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Direction 6: Gesture-first -->
+    <div class="directions" id="d6">
+      <div class="direction-title">
+        <h3>Direction 6: Gesture First</h3>
+        <p>Cartes swipables, navigation par gestes, focus mobile</p>
+      </div>
+      <div class="phone-frame d6">
+        <div class="phone-notch"></div>
+        <div class="phone-content">
+          <div class="header-app">
+            <h2>Mes Cercles</h2>
+            <div class="swipe-hint">Swipe pour naviguer</div>
+          </div>
+          <div class="main-card">
+            <div class="card-header">
+              <div class="card-title">Tontine Marché</div>
+              <div class="card-badge">Gestionnaire</div>
+            </div>
+            <div class="card-amount">150 000 <span>FCFA</span></div>
+            <div class="card-progress">
+              <div class="progress-dot filled"></div>
+              <div class="progress-dot filled"></div>
+              <div class="progress-dot filled"></div>
+              <div class="progress-dot filled"></div>
+              <div class="progress-dot filled"></div>
+              <div class="progress-dot filled"></div>
+              <div class="progress-dot filled"></div>
+              <div class="progress-dot filled"></div>
+              <div class="progress-dot filled"></div>
+              <div class="progress-dot"></div>
+              <div class="progress-dot"></div>
+              <div class="progress-dot"></div>
+            </div>
+            <button class="card-action">+ Nouvelle contribution</button>
+          </div>
+          <div class="dots">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compare -->
+    <div class="directions" id="compare">
+      <div class="direction-title">
+        <h3>⚖️ Comparaison rapide</h3>
+        <p>Les 3 directions les plus distinctes côte à côte</p>
+      </div>
+      <div class="compare-container">
+        <div style="text-align: center">
+          <p style="margin-bottom: 12px; color: var(--primary)">
+            1. Clean Minimal
+          </p>
+          <div class="phone-frame d1" style="width: 280px; height: 520px">
+            <div class="phone-content" style="padding-top: 30px">
+              <div class="header-app">
+                <h2 style="font-size: 16px">Mes Cercles</h2>
+              </div>
+              <div class="circle-card">
+                <div class="circle-title" style="font-size: 14px">
+                  Tontine Marché
+                </div>
+                <div class="circle-amount" style="font-size: 20px">
+                  150 000 FCFA
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 75%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align: center">
+          <p style="margin-bottom: 12px; color: var(--secondary)">
+            3. Cards Focus
+          </p>
+          <div class="phone-frame d3" style="width: 280px; height: 520px">
+            <div class="phone-content" style="padding-top: 30px">
+              <div class="summary-card" style="padding: 16px">
+                <div class="summary-label">Total ce mois</div>
+                <div class="summary-value" style="font-size: 22px">
+                  195 000 FCFA
+                </div>
+              </div>
+              <div class="circle-card">
+                <div
+                  class="circle-icon"
+                  style="
+                    background: #dcfce7;
+                    width: 36px;
+                    height: 36px;
+                    font-size: 16px;
+                  "
+                >
+                  🏪
+                </div>
+                <div class="circle-info">
+                  <div class="circle-name" style="font-size: 13px">
+                    Tontine Marché
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align: center">
+          <p style="margin-bottom: 12px; color: var(--warning)">5. Dashboard</p>
+          <div class="phone-frame d5" style="width: 280px; height: 520px">
+            <div class="phone-content" style="padding-top: 30px">
+              <div class="overview-cards" style="gap: 8px">
+                <div class="overview-card highlight" style="padding: 12px">
+                  <div class="overview-value" style="font-size: 18px">195K</div>
+                  <div class="overview-label" style="font-size: 9px">Total</div>
+                </div>
+                <div class="overview-card" style="padding: 12px">
+                  <div
+                    class="overview-value"
+                    style="font-size: 18px; color: var(--text)"
+                  >
+                    3
+                  </div>
+                  <div
+                    class="overview-label"
+                    style="font-size: 9px; color: var(--muted)"
+                  >
+                    Cercles
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function showDirection(id) {
+        document
+          .querySelectorAll('.directions')
+          .forEach((d) => d.classList.remove('active'));
+        document
+          .querySelectorAll('.tab')
+          .forEach((t) => t.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.target.classList.add('active');
+      }
+    </script>
+  </body>
+</html>
